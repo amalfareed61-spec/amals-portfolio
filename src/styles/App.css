@@ -1,0 +1,208 @@
+:root {
+  --paper-bg: #faf9f6;
+  --line-color: #e2e8f0;
+  --ink-dark: #18181b;
+  --ink-muted: #52525b;
+
+  /* Playful Blue, Yellow, Green Palette */
+  --accent-blue: #2563eb;
+  --accent-blue-soft: #bfdbfe;
+  --accent-yellow: #fde047;
+  --accent-yellow-soft: #fef9c3;
+  --accent-green: #22c55e;
+  --accent-green-soft: #bbf7d0;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --font-hand: "Caveat", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-dark);
+  background-color: var(--paper-bg);
+  /* Lined notebook paper */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--line-color) 31px,
+    var(--line-color) 32px
+  );
+  background-size: 100% 32px;
+}
+
+.section-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 5rem 1.25rem;
+}
+
+/* Sticky Navbar */
+.notebook-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--ink-dark);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-dark);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  background-color: var(--accent-yellow);
+  border-color: var(--ink-dark);
+}
+
+/* Sticker Badges & Handwritten Notes */
+.handwriting {
+  font-family: var(--font-hand);
+}
+
+.sticker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid var(--ink-dark);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0px var(--ink-dark);
+}
+
+.sticker-blue { background-color: var(--accent-blue-soft); }
+.sticker-yellow { background-color: var(--accent-yellow); }
+.sticker-green { background-color: var(--accent-green-soft); }
+
+/* Expandable Project Folders */
+.folder-card {
+  border: 2px solid var(--ink-dark);
+  border-radius: 0 12px 12px 12px;
+  background-color: #ffffff;
+  margin-bottom: 1.25rem;
+  box-shadow: 4px 4px 0px var(--ink-dark);
+  overflow: hidden;
+}
+
+.folder-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border: none;
+  border-bottom: 2px solid var(--ink-dark);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.folder-header.blue { background-color: var(--accent-blue-soft); }
+.folder-header.yellow { background-color: var(--accent-yellow-soft); }
+.folder-header.green { background-color: var(--accent-green-soft); }
+
+/* Smooth accordion expand using CSS Grid */
+.folder-body-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.folder-card.open .folder-body-wrapper {
+  grid-template-rows: 1fr;
+}
+
+.folder-body-inner {
+  overflow: hidden;
+}
+
+.folder-content {
+  padding: 1.25rem;
+}
+
+/* Taped Polaroid Skills */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.polaroid {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid var(--ink-dark);
+  padding: 0.75rem 0.75rem 1.75rem 0.75rem;
+  box-shadow: 4px 4px 0px var(--ink-dark);
+  transition: transform 0.2s ease;
+}
+
+.polaroid:nth-child(odd) { transform: rotate(-2deg); }
+.polaroid:nth-child(even) { transform: rotate(2deg); }
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.04);
+  z-index: 2;
+}
+
+/* Masking tape strip on top */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 64px;
+  height: 20px;
+  background-color: rgba(253, 224, 71, 0.75);
+  border: 1.5px solid rgba(24, 24, 27, 0.35);
+}
+
+.polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 0.65rem;
+}
+
+/* Compact Footer */
+.notebook-footer {
+  border-top: 2px dashed var(--ink-dark);
+  padding: 1.5rem 1.25rem;
+  background-color: rgba(250, 249, 246, 0.9);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
