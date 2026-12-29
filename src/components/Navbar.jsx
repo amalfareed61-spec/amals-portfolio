@@ -39,13 +39,13 @@ function Navbar() {
             </div>
             <div className="external-links">
                 <a 
-                    href="https://github.com/amalfareed61-spec"
+                    href=""
                     target="_blank" 
                     rel="noopener noreferrer">
                         GitHub ↗
                 </a>
                 <a 
-                    href="https://www.linkedin.com/in/amal-ahmed-486245382/"
+                    href=""
                     target="_blank" 
                     rel="noopener noreferrer">
                         LinkedIn ↗

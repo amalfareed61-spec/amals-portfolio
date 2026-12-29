@@ -1,0 +1,115 @@
+.projects-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 1.25rem;
+}
+
+.projects-section h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  color: var(--accent-blue);
+  letter-spacing: -0.02em;
+}
+
+.tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem;
+  padding-left: 0.6rem;
+  position: relative;
+  z-index: 2;
+}
+
+.folder-tab {
+  padding: 0.65rem 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  background-color: #f4f4f5;
+  border: 2.5px solid var(--ink-dark);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+  transform: translateY(2.5px);
+  transition: transform 0.15s ease, background-color 0.15s ease, padding 0.15s ease;
+}
+
+.folder-tab:hover {
+  background-color: var(--accent-blue-soft);
+}
+
+/* Active tab pops slightly higher and connects seamlessly to the folder sheet */
+.folder-tab.is-open {
+  padding-top: 0.8rem;
+  padding-bottom: 0.75rem;
+  z-index: 3;
+}
+
+.tab-blue.is-open {
+  background-color: var(--accent-blue-soft);
+}
+
+.tab-green.is-open {
+  background-color: var(--accent-green-soft);
+}
+
+.tab-pink.is-open {
+  background-color: var(--accent-pink-soft);
+}
+
+/* Main folder sheet directly beneath the tabs */
+.folder-sheet {
+  position: relative;
+  z-index: 1;
+  background-color: #ffffff;
+  border: 2.5px solid var(--ink-dark);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 6px 6px 0px var(--ink-dark);
+}
+
+.folder-sheet.folder-blue {
+  background-color: #eff6ff;
+}
+
+.folder-sheet.folder-green {
+  background-color: #f0fdf4;
+}
+
+.folder-sheet.folder-pink {
+  background-color: #fdf2f8;
+}
+
+.folder-title {
+  margin: 0 0 0.65rem 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+.folder-desc {
+  margin: 0 0 1.25rem 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-dark);
+}
+
+.folder-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tech-pill {
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--accent-purple-soft);
+  border: 1.5px solid var(--ink-dark);
+  border-radius: 999px;
+  color: var(--ink-dark);
+}
