@@ -1,0 +1,95 @@
+.site-footer {
+  max-width: 960px;
+  margin: 4rem auto 2.5rem auto;
+  padding: 0 1.25rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 1.85rem;
+  background-color: #ffffff;
+  border: 2.5px solid var(--ink-dark);
+  border-radius: 16px;
+  border-top: 8px solid var(--accent-blue);
+  box-shadow: 6px 6px 0px var(--ink-dark);
+}
+
+.footer-signoff {
+  margin: 0;
+  font-family: var(--font-handwriting, "Caveat", cursive);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-dark);
+}
+
+.footer-sub {
+  margin: 0.3rem 0 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-dark);
+  opacity: 0.8;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.footer-links a {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-yellow);
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.footer-pill {
+  padding: 0.45rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  text-decoration: none;
+  background-color: var(--accent-yellow);
+  border: 2px solid var(--ink-dark);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0px var(--ink-dark);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.footer-pill:nth-child(2) {
+  background-color: var(--accent-blue-soft);
+}
+
+.footer-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ink-dark);
+}
+
+.footer-bottom {
+  margin-top: 1rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-dark);
+  opacity: 0.75;
+}
